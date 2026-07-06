@@ -73,3 +73,9 @@ export const useTrackingStore = create<TrackingState>()(
 
 export const DISCLAIMER =
   'This app educates and organizes what you track. It does not provide medical conclusions or replace a clinician — it prepares you to talk to one.';
+
+// Web-only hook so end-to-end tests can seed history through the store's own
+// API (never by writing storage directly). Harmless in production bundles.
+if (typeof window !== 'undefined') {
+  (globalThis as unknown as Record<string, unknown>).__periTrackingStore = useTrackingStore;
+}
