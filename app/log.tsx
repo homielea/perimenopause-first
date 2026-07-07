@@ -88,6 +88,7 @@ export default function Log() {
             <Caption>Erratic is normal here — that's the point of writing it down.</Caption>
           </View>
           <Switch
+            accessibilityLabel="Period day"
             value={day?.cycle?.isPeriodDay ?? false}
             onValueChange={(v) => setPeriodDay(date, v)}
             trackColor={{ true: colors.apricotDeep, false: colors.border }}
